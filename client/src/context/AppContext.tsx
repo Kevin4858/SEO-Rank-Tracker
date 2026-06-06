@@ -22,7 +22,7 @@ interface AppContextType {
     logout: () => void;
 }
 
-const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
+const BACKEND_URL = (import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000').replace(/\/+$/, '');
 
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -73,7 +73,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
     const login = async (email: string, password: string) => {
         try {
-            const res = await axios.post(`${BACKEND_URL}/api/auth/login`, { email, password });
+            const res = await api.post("/api/auth/login", { email, password });
             if (res.data.success) {
                 setToken(res.data.token)
                 setUser(res.data.user)
@@ -91,7 +91,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
     const register = async (name: string, email: string, password: string) => {
         try {
-            const res = await axios.post(`${BACKEND_URL}/api/auth/register`, { name, email, password });
+            const res = await api.post("/api/auth/register", { name, email, password });
             if (res.data.success) {
                 setToken(res.data.token)
                 setUser(res.data.user)
